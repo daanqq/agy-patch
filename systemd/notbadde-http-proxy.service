@@ -1,0 +1,12 @@
+[Unit]
+Description=HTTP proxy to notbadde (127.0.0.1:18080 -> notbadde 127.0.0.1:62790) for Antigravity
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/bin/ssh -N -o BatchMode=yes -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 -o ServerAliveCountMax=3 -L 127.0.0.1:18080:127.0.0.1:62790 notbadde
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target

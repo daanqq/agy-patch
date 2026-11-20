@@ -1,0 +1,8 @@
+[Unit]
+Description=Watch ~/.local/bin/agy for self-updates
+
+[Path]
+PathChanged=%h/.local/bin/agy
+
+[Install]
+WantedBy=default.target

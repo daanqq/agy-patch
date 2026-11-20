@@ -1,0 +1,6 @@
+[Unit]
+Description=Re-apply agy patch after the binary changes (self-update)
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 %h/.local/bin/agy-patch --no-backup %h/.local/bin/agy
