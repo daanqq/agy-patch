@@ -14,7 +14,7 @@
 Платформенная постобработка:
 
 - **macOS**: снимает `com.apple.quarantine` (если есть) и ставит ad-hoc подпись (`codesign --force --sign -`), чтобы AMFI пропустил изменённый Mach-O.
-- **Windows / PE-бинарники**: снимает старую Authenticode-подпись (обнуляет Certificate Table в PE-заголовке, обрезает сертификат в хвосте файла и обнуляет `CheckSum`), а на Windows также удаляет NTFS-поток `:Zone.Identifier` (Mark of the Web).
+- **Windows / PE-бинарники**: снимает старую Authenticode-подпись (обнуляет Certificate Table в PE-заголовке, зануляет сертификат на месте без изменения размера файла для совместимости с проверкой `executable.bytes` в `.install-complete.json` T3 Code и обнуляет `CheckSum`), а на Windows также удаляет NTFS-поток `:Zone.Identifier` (Mark of the Web).
 
 Скрипт:
 
